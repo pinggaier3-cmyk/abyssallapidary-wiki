@@ -1,11 +1,11 @@
 {
-  "name": "Anvil Quest Wiki",
-  "short_name": "AQ Wiki",
-  "description": "Complete Anvil Quest wiki with boss guides, codes, and tier lists.",
+  "name": "Abyssal Lapidary Wiki",
+  "short_name": "AL Wiki",
+  "description": "Abyssal Lapidary wiki for the 1.0 Full Release: walkthrough, endings, Awareness, Corruption, tools, and gem effects. Updated for patch 1.0.7.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#f36716",
+  "theme_color": "#14b8a5",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

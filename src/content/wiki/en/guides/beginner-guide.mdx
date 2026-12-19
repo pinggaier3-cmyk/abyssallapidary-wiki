@@ -1,140 +1,115 @@
 ---
-title: 'Anvil Quest Beginner Guide - Your First Two Hours'
-description: 'Everything a brand-new Anvil Quest player needs to know: controls, first quests, class picks, early weapon upgrades, and how to reach level 10 fast.'
+title: 'Abyssal Lapidary Beginner Guide (1.0 Full Release)'
+description: 'Beginner guide for Abyssal Lapidary 1.0: core loop, hardness and toughness, first tools, licences, and Awareness basics after the Full Release.'
 category: 'guides'
-date: 2026-08-07
-lastModified: 2026-08-31
-image: '../../../../assets/covers/beginner-guide-cover.png'
-author: 'Forge Master Kael'
-tags: ['guide', 'beginner', 'progression', 'early-game']
-summary: 'Your first two hours of Anvil Quest, step by step: pick Warrior, finish the tutorial forge without skipping the free Iron Dagger recipe, hit level 5 in Oakwood Vale, clear the Frostspire Approach with five health potions, and beat Emberfang at level 8. Ends with the mistakes that cost new players the most gems and gold.'
-gallery:
-  - image: '../../../../assets/gallery/beginner-class-picks.png'
-    caption: 'The four starting classes — Warrior is the beginner pick'
-    alt: 'Class cards for Warrior, Mage, Rogue, and Cleric with difficulty ratings'
-  - image: '../../../../assets/gallery/beginner-route.png'
-    caption: 'Recommended route through your first two hours'
-    alt: 'Timeline of the first two hours from the tutorial forge to the Shattered Isles'
+image: '../../../../assets/covers/en-guides-beginner-guide.png'
+date: 2026-12-19
+lastModified: 2026-12-19
+gameVersion: '1.0.7'
+tags: ['guide', 'beginner', 'tools', 'awareness', 'licences']
+summary: 'Abyssal Lapidary 1.0 is a gothic management sim: appraise ore, strip host rock, cut gems, and fill commissions at Vermilion House. Match each tool to the host rock, not the gem. Awareness starts at 0 each day. Above 50% break efficiency drops. Register licences through the Guild Assessor, not Reputation alone.'
+faq:
+  - question: 'Why will my tool not break this ore in Abyssal Lapidary?'
+    answer: 'A tool works a mineral easily only when both its Hardness Rating and Toughness Rating are at least the mineral ratings. One level lower is very inefficient. Two or more levels lower does nothing. Set the rating to the host rock so the gem shows INVALID and is not chipped.'
+  - question: 'What should I upgrade first in Abyssal Lapidary 1.0?'
+    answer: 'No 1.0 source gives a ranked optimal upgrade order. Sourced priorities are inspection before raw power: Head Loupe, then the Survey Torch, and wait on the Relic Compass until you hunt relics. Match the starting Point Chisel and Gouge to the host rock before buying expensive hard-ore tooling.'
+  - question: 'Is this beginner guide for the demo or the Full Release?'
+    answer: 'This page is for Abyssal Lapidary 1.0 Full Release, launched December 9, 2026, and updated through patch 1.0.7. Demo-era beginner tips should not be treated as 1.0 rules.'
+  - question: 'How do licences work for new players?'
+    answer: 'Copper is the starting licence. Silver needs 40 Reputation, Gold 100, Quartz 270, Emerald 800, Sapphire 900, Ruby 1,300, Diamond 1,600, and Master 2,000. You apply through a Guild Assessor visit. Reaching the Reputation number alone does not promote you.'
 ---
 
-Welcome to Anvil Quest. This guide walks you through your first two hours — from character creation to defeating your first world boss. Follow this in order and you'll hit level 10 with a solid foundation, a Frostpike on your back, and enough gold in the bank to matter. Every step is written for a brand-new account; if you already have a class picked, skip to Step 3.
+import Callout from '~/components/mdx/Callout.astro';
 
-## Step 1: Pick Your Starting Class
+Abyssal Lapidary 1.0 Full Release is a gothic management sim set under Fathomholm. You inherit the declining Vermilion House, appraise raw ores, strip host rock, cut gems, and craft jewellery for strange clients. Steam's store text says "Perception"; in-game the stat is **Awareness**. This beginner guide is written for 1.0, not the demo.
 
-You choose one of four classes at character creation. You cannot change this later without paying 500 gems, so pick carefully.
+<Callout type="info" title="1.0 Full Release">
+Abyssal Lapidary released December 9, 2026 on Steam. This page follows patches through 1.0.7 (December 18). Demo-era starter lists are not used as 1.0 facts.
+</Callout>
 
-| Class   | Difficulty | Playstyle             | Recommended For                 |
-| ------- | ---------- | --------------------- | ------------------------------- |
-| Warrior | Easy       | High HP, simple melee | First-time players              |
-| Mage    | Medium     | Ranged burst, fragile | Players who like positioning    |
-| Rogue   | Hard       | High crit, melee      | Experienced action game players |
-| Cleric  | Medium     | Support/healing       | Players who duo with friends    |
+## What is the core loop in Abyssal Lapidary?
 
-**Beginner recommendation: Warrior.** The extra HP forgives mistakes while you learn enemy patterns. Switch to Rogue or Mage once you understand the game.
+You buy or receive ore, inspect it, break the host rock without destroying the gem, then sell, facet, or set the stone. Commissions are handed in at the Delivery Hatch left of reception. Coins and Reputation come from clean sales and completed orders.
 
-One nuance the class cards don't show: Cleric is the only class whose first skill (**Heal**) scales with a stat you can't gear for until level 15, which is why Cleric feels weak solo early even though it's the best duo partner in the game. If you have a friend starting with you, Warrior + Cleric is the strongest pairing for the [Emberfang](/bosses/emberfang/) fight at the end of this guide.
+On the opening Copper day, start on the balcony, go down to the Ore Workbench, and finish the starter exercise on the supplied rock **before** buying any ore. Learn `F` (Head Loupe), `Q`/`E` (tool rating down/up), and `T` (clock). Store the separated gem with Put Small Ore Pieces in Storage. Sweep debris with the Brush.
 
-## Step 2: Complete the Tutorial Forge (0:00 – 0:20)
+Then ring the reception bell, sell clean ore to the Ore Buyer, take Collector orders, and hand them in at the Delivery Hatch. For the full licence-gated route, use the [1.0 walkthrough](/guides/walkthrough/).
 
-The tutorial is unskippable but only takes 20 minutes. It teaches you:
+## How do Hardness and Toughness work?
 
-- Basic movement (WASD + space to jump, shift to dash)
-- How to swing your weapon (left click)
-- How to craft your first item at the anvil
-- The dialogue system (press E to interact)
+A tool works a mineral easily when **both** its Hardness Rating and Toughness Rating are at least the mineral's. One level lower is very inefficient. Two or more levels lower does nothing.
 
-You'll end the tutorial at level 3 with a Rusty Iron Sword and 100 coins.
+| Starting tool | Ratings | Role |
+| --- | --- | --- |
+| Point Chisel | H2 / T1, range 10 cm | High hardness, low toughness; precise work |
+| Gouge | H1 / T2 | Low hardness, high toughness |
+| Brush | — | Cleans and recycles fragments |
+| Long-Nose Pliers | — | Extracts relics and removes growths |
 
-**Do not skip any crafting interactions.** The tutorial forge gives you the Iron Dagger recipe for free. If you skip it, you have to buy the recipe later for 300 coins — that's more than half of what the first two hours earn you.
+Set the rating (`Q`/`E`) to the **host rock**, so the gem shows the red **INVALID** and the tool cannot damage it. Overpowered tools chip gems and can turn a profit into a loss. After any upgrade, test on junk rock: check the new max rating, confirm the lowest setting is still gentle, and watch the work preview on host rock versus crystal.
 
-Two settings to change before you leave the forge, both in Options → Gameplay:
+The full shop list lives on [All 25 Tools Explained](/tools/tools-explained/).
 
-1. **Damage numbers: ON.** Every boss guide on this site assumes you can see hit values; you can't learn dodge timing you can't measure.
-2. **Auto-pickup radius: Max.** Copper Ore and coin piles stop being a chore.
+## Which early tools should a new lapidary buy?
 
-## Step 3: Reach Level 5 in Oakwood Vale (0:20 – 0:50)
+No public 1.0 source gives a ranked "optimal upgrade order." Treat the points below as sourced priorities, not an official sequence.
 
-After the tutorial, the game drops you in Oakwood Vale. Clear these quests in order:
+- **Inspection before raw power.** If you keep buying bad ore, spend on reception inspection gear, not a stronger chisel. Use the Head Loupe, then the Survey Torch (180 coins; given by Oliver, the Relic Buyer). Wait on the Relic Compass (500, Silver) until you are hunting relics.
+- **Match the tool to the host rock.** Hammer and Shovel (100 each, Copper) clear large areas, but the Hammer's wider footprint can chip nearby gems. Hand Drill (400, Copper) is H2/T2 and switches between hardness and toughness modes. Fretsaw (200, Copper) makes clean flat cuts and needs blades.
+- **Keep fragments.** Upgrades spend ore fragments and metal. Sweep broken Malachite or Pyrite debris with the Brush for Base Metals. Whole metal ores in storage do not count as Base Metals for upgrades.
+- **Delay expensive hard-ore tooling.** One 1.0 tips source advises storing Domefall Metal (H7/T7) early instead of spending heavily on Hand Drill upgrades just to break it for ordinary Base Metals.
 
-1. **"Speak to Blacksmith Mara"** — walk 30 seconds north. Free 50 coins.
-2. **"Gather 10 Copper Ore"** — the mine is east of Mara's shop. Ore respawns every 45 seconds, so this takes ~5 minutes.
-3. **"Craft the Copper Sword"** — back at Mara's anvil. This replaces your Rusty Iron Sword and triples your damage.
-4. **"Kill 5 Forest Boars"** — each boar gives 80 XP. You'll hit level 5 mid-way through.
+A conflicting competitor claim lists "Precision chisel and gouge" for days 1–3. The Precision Chisel is a Quartz tool (3,200 coins), so that line probably means the starting Point Chisel. Do not buy the Quartz tool on day one because of that wording.
 
-At level 5, unlock your first skill. Warriors should take **Battle Cry** (+20% damage for 10 seconds). Mages take **Firebolt**. Rogues take **Backstab**. Clerics take **Heal**.
+## How do Awareness and Corruption affect early work?
 
-Bank the Copper Ore while you're in the mine — ten extra ore costs you two minutes now and saves a return trip when the [forging guide](/guides/forging-guide/) projects start. Every material you'll ever need, with respawn timers and farm routes, lives in our [forging materials guide](/items/forging-materials-guide/).
+Awareness starts each day at 0. Base maximum is 100.
 
-## Step 4: First Dungeon — Frostspire Approach (0:50 – 1:20)
+| Threshold | Name | What happens |
+| --- | --- | --- |
+| Above 50% | High | Break Efficiency drops by 20% at the threshold, growing to 40% at full Awareness. Shop anomalies can appear. |
+| 75% or more | Severe | Each time-costing tool use has a 6% chance to corrupt the surface of the ore on the bench, at most once every 12 seconds. |
+| Full | Overload | No more time-consuming processing that day. |
 
-At level 5, the path north opens to Frostspire Keep. On the way, you'll pass through the Frostspire Approach, a short dungeon with ice-elemental enemies.
+Petting the cat lowers Awareness by 20, once per day. Sleeping resets it to 0. Details, including Nightmare Tincture and resistance, are on the [Awareness guide](/mechanics/awareness/). Corruption rules, Case Bearer commissions, and removal tools are on the [Corruption guide](/mechanics/corruption/).
 
-**Key tips:**
+<Callout type="warn" title="Work at high Awareness">
+Above 50%, break efficiency drops. At 75% or more, work can seed Corruption. At 100%, processing stops for the day. Pet the cat or sleep before you keep cutting.
+</Callout>
 
-- Bring 5 Health Potions (buy from Mara for 25 coins each). Ice enemies hit hard.
-- The Frost Wisp miniboss at the end drops a Glacial Gem — save this for later crafting.
-- Reach level 8 before fighting Emberfang at the end of the dungeon. He's a real boss, not a trash mob.
+## What licences should beginners plan around?
 
-The Approach is also where the game teaches you elemental resistance the hard way: your attacks still land normally, but the ice mobs' hits chunk you for 60% more than the boars did. Nothing in Oakwood Vale prepared you for that spike, which is exactly why the five potions are on the shopping list.
+| Licence | Reputation to register | Base dues per period (every 4 days) |
+| --- | --- | --- |
+| Copper | start | none listed |
+| Silver | 40 | none listed |
+| Gold | 100 | 200 |
+| Quartz | 270 | 250 |
+| Emerald | 800 | 500 |
+| Sapphire | 900 | 200 as listed; 1.0.6 raised dues from Sapphire up |
+| Ruby | 1,300 | 300 |
+| Diamond | 1,600 | 450 |
+| Master | 2,000 | 540 |
 
-## Step 5: Defeat Emberfang (1:20 – 1:50)
+Unpaid dues carry a 50% surcharge. Story days wait for licences: day 11 needs Silver, 15 Gold, 18 Quartz, 35 Emerald, 40 Sapphire, 51 Ruby. Progression follows licences and story handoffs, not a fixed calendar.
 
-Emberfang is your first world boss. At level 8 with a Copper Sword (or better, a Frostpike if you crafted one), he's beatable. Read our full [Emberfang Boss Guide](/bosses/emberfang/) for the phase-by-phase breakdown.
+Silver unlocks after a Guild Assessor visit and opens the Gem Faceting Table. Gold is required for the Locked Door sequence with Mason, then the Jewellery Bench, upstairs storage, and Warehouse.
 
-The short version: strafe right to dodge his fire bolts, jump his burning ground rings, and save your dash for his Phase 3 enrage.
+## What common 1.0 mistakes should beginners avoid?
 
-If you redeemed the newest codes from our [codes page](/codes/) before this fight, the Greater Frost Potion they buy makes his final phase trivial — the frost buff cancels the scorch that kills most first attempts.
+| Mistake | Better habit |
+| --- | --- |
+| Buying merchant ore without checking | Inspect exposed faces with the Head Loupe (`F`), later the Survey Torch. Reject every ore if nothing is good. |
+| Setting the tool to the gem instead of the host rock | Set the rating to the host rock so the gem shows INVALID. |
+| Leaving debris on the bench | Sweep fragments with the Brush. |
+| Selling a commission item to a walk-in buyer | Hand commissions in at the Delivery Hatch. Match form, cut, grade, and breakage cap. |
+| Spending all cash on upgrades or speculative ore | Keep a buffer for 4-day Guild dues. The moneylender's 4-day 20% loan adds debt. |
+| Sleeping before serving evening visitors | Press `T`, finish reception, then sleep. Sleeping closes that day's unserved evening visitors. |
+| Selling rare quest stones | Keep Hushstone for Satin-White Lady, and the Colossal Atlas for the Great Library. |
+| Working at high Awareness | Pet the cat (−20, once a day) or sleep. |
 
-## Step 6: Unlock the Shattered Isles (1:50 – 2:00)
+Before sleeping, check stored sellable stock, remaining reception appointments, and active order deadlines. Reception stays open into the evening (about 10 PM in the opening sequence). You can book tomorrow's guests from the bed.
 
-Defeating Emberfang opens the portal to the Shattered Isles — the game's main progression zone. From here, the real game begins:
+Grade and breakage also change sale value. One community profit guide lists Crude −25%, Ordinary +0%, Fine +25%, Superb +50% (or 75%), Perfect +125%, and describes those grade figures as approximate. Quickening is listed there as about +100% sale price. Treat those sale modifiers as community-reported, not as a verified 1.0 data table.
 
-- New quest hubs every 3 levels
-- World bosses every 5 levels
-- Crafting tiers unlock at levels 10, 20, 30, 40, 50
-- Codes start giving meaningful rewards (check our [codes page](/codes/) daily)
-
-Your first Shattered Isles priorities, in order: turn in the Emberfang Shard quest (400 coins), craft the Emberweave chest (see the [Emberforged armor set](/items/emberforged-armor-set/) for why it's the best early armor investment), and set your healing potion quick-slot to a key you can reach without looking.
-
-## Common Newbie Mistakes
-
-- **Spending gems on cosmetics early.** Save gems for the class-change item or inventory expansions. Cosmetics can wait.
-- **Selling the Glacial Gem.** You need 5 of these to craft your first Frostpike weapon. They're soulbound, so you can't trade for them.
-- **Skipping side quests.** Oakwood Vale side quests give a total of 400 coins and 2 Health Potions. Worth the 15 minutes.
-- **Fighting Emberfang under level 8.** Possible but miserable. Go grind to 8 first.
-- **Hoarding materials "for later".** Materials have zero value in your bag; the [forging materials guide](/items/forging-materials-guide/) shows which of them gate your next three upgrades. Spend as you go.
-
-## Frequently Asked Questions
-
-<Accordion title="Can I respec my first skill?">
-  Skills respec free at any trainer; the 500-gem fee is only for class changes. Experiment freely with Battle Cry versus the armor-break option — the DPS difference matters from [Stormcaller](/bosses/stormcaller/) onward.
-</Accordion>
-
-<Accordion title="Should I play solo or with a friend?">
-  Solo is fine through Act 1 — the difficulty assumes it. Duo play halves the Emberfang and Stormcaller fights but splits code-redeemed gold and drops. If you do duo, Warrior + Cleric outperforms any double-damage pairing until level 30.
-</Accordion>
-
-<Accordion title="What's the fastest way to make gold at level 10?">
-  Emberfang respawns every 20 minutes and drops 850 coins guaranteed — see the farming notes at the bottom of his guide. At about 2,500 coins per hour, it beats every quest hub until Act 2 unlocks Inferno Gem farming.
-</Accordion>
-
-import Accordion from '~/components/mdx/Accordion.astro';
-
-## What to Do Next
-
-Once you've cleared the tutorial arc:
-
-1. Bookmark our [codes page](/codes/) and check daily for free coins.
-2. Read the [weapon tier list](/guides/weapon-tier-list/) before spending materials on a weapon you'll replace in two levels.
-3. When you reach level 22, the [Stormcaller Boss Guide](/bosses/stormcaller/) is your next exam — and the first real DPS check in the game.
-
-import AffiliateLink from '~/components/mdx/AffiliateLink.astro';
-
-<AffiliateLink
-  url="https://www.roblox.com/home"
-  title="Play Anvil Quest on Roblox"
-  description="Free to play — the tutorial forge takes about 15 minutes."
-  cta="Play now"
-/>
-
-Welcome to the forge. Good luck out there.
+When you are ready for story gates, continue with the [walkthrough](/guides/walkthrough/), then the [endings guide](/endings/all-endings/) before the coronation.
