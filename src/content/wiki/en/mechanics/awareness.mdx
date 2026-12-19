@@ -1,0 +1,105 @@
+---
+title: 'Abyssal Lapidary Awareness Guide: 50, 75, and 100'
+description: 'Abyssal Lapidary Awareness explained: 50%, 75%, and 100% thresholds, what raises or lowers it, cat petting, teas, and Taint Resistance in 1.0.'
+category: 'mechanics'
+image: '../../../../assets/covers/en-mechanics-awareness.png'
+date: 2026-12-19
+lastModified: 2026-12-19
+gameVersion: '1.0.7'
+tags: ['awareness', 'mechanics', 'corruption', 'beginner']
+summary: 'Awareness in Abyssal Lapidary starts each day at 0, with a base maximum of 100. Above 50% is High and Break Efficiency drops. At 75% or more, timed tool use can seed Corruption. At full Awareness, timed processing stops. Pet the cat for −20 once per day, or sleep to reset to 0.'
+faq:
+  - question: 'What is Awareness in Abyssal Lapidary?'
+    answer: 'Awareness is the in-game stat Steam calls Perception. It starts each day at 0. Base maximum is 100. High Awareness reduces break efficiency, can seed Corruption, and at full value stops timed processing for the day.'
+  - question: 'Why is the Codex glitching in Abyssal Lapidary?'
+    answer: 'The developer FAQ says that if the Codex glitches, Awareness is too high. Lower it by petting the cat, sleeping, or other actions that reduce Awareness.'
+  - question: 'How much does petting the cat lower Awareness?'
+    answer: 'Petting the cat lowers Awareness by 20, once per day. Sleeping resets Awareness to 0.'
+  - question: 'Does Awareness Taint Resistance reduce every gain?'
+    answer: 'Taint Resistance multiplies most gains by (1 − resistance). It caps at 80% and does not reduce losses. Set-to-percentage effects, dynamite, extraction needles, and Seal Stake strikes ignore it.'
+---
+
+import Callout from '~/components/mdx/Callout.astro';
+
+Awareness is the Abyssal Lapidary stat that punishes long, strange workdays. Steam's store text calls it Perception; in-game it is **Awareness**. This page uses 1.0 community database numbers, with partial corroboration from post-launch guides and the developer FAQ.
+
+## What are the Awareness thresholds?
+
+Awareness starts each day at 0. Base maximum is 100.
+
+| Threshold | Name | Effect |
+| --- | --- | --- |
+| Above 50% | High | Overall Break Efficiency drops by 20% at the threshold, growing to 40% at full Awareness. Shop anomalies (moths, shadow figure) can appear and some paintings change. |
+| 75% or more | Severe | Each time-costing tool use has a 6% chance to corrupt the surface of the ore on the bench, at most once every 12 seconds. |
+| Full | Overload | No more time-consuming processing that day. |
+
+The 75% corruption roll is why Awareness and [Corruption](/mechanics/corruption/) are linked. Nightmare Tincture sets Awareness to 76%, which is one documented way to start seeding Corruption.
+
+## What raises Awareness?
+
+| Source | Amount |
+| --- | --- |
+| Breaking minerals | mineral Awareness value × pieces × the tool's Awareness factor |
+| Breaking corrupted structure | 10 × pieces × factor |
+| Mothscale Crystal (odour) | +0.05 per piece |
+| Other odour minerals | +0.015, +0.01, +0.02, or −0.02; some mineral names were lost in extraction |
+| Second-City Amber | −0.005 |
+| Ore Azalea / Ore Agaric | +1 per burst; +7 when an Agaric burns |
+| Eye | +0.1 every 0.1 s while it looks at you |
+| Abyssmaw | +5 per hit |
+| Emergency Bulletin light (day 13) | looking at it sets Awareness to at least 51% |
+| Nightmare Tincture | sets Awareness to 76% |
+
+Some odour-mineral names are not confirmed in the public extraction. This page does not invent those names.
+
+## What lowers Awareness?
+
+| Action | Effect |
+| --- | --- |
+| Sleeping | resets to 0 |
+| Petting the cat | −20, once per day |
+| Odour minerals with a negative value | as listed above |
+| Breaking free in Ending 2 | Awareness is set to 0 |
+
+The [endings guide](/endings/all-endings/) covers the Forget Me Not break-free sequence. Day 13 sits on the [walkthrough](/guides/walkthrough/) story-day table.
+
+<Callout type="tip" title="Codex glitch">
+If the Codex glitches, Awareness is too high. Pet the cat, sleep, or use other lowering actions before you keep working.
+</Callout>
+
+## What changes maximum Awareness?
+
+| Modifier | Effect |
+| --- | --- |
+| Awareness Expansion I–III | +5 each |
+| Awareness Expansion IV | +10 |
+| Teas | ×1.15 (one tea's name was lost in extraction) |
+| Ninety-Two-Day Tea | ×1.15 |
+| Three-Boil Dark Tea | ×1.3 plus Taint Resistance +25% |
+| Worn Cinnabar | ×1.06 |
+| Worn Mother of Corruption | ×0.9 |
+| Worn Shrift Stone | ×0.94 |
+| Reserve Fund bonus | +5 at 2,000 coins up to +25 at 512,000 |
+
+Mother of Corruption is also a Corruption source; see the [Corruption guide](/mechanics/corruption/).
+
+## How does Awareness Taint Resistance work?
+
+Awareness Taint Resistance multiplies most gains by (1 − resistance). It caps at 80% and does not reduce losses. Set-to-percentage effects, dynamite, extraction needles, and Seal Stake strikes ignore it.
+
+Gem sources:
+
+| Gem | Taint Resistance |
+| --- | --- |
+| Dazzlite | +0.14 |
+| Jadeite | +0.1 |
+| Peridot | +0.08 |
+| Realgar | +0.04 |
+
+Only the highest-power gem effect works in jewellery. Power scaling is on the [gem effects list](/gems/gem-effects/).
+
+## How should beginners manage Awareness at the bench?
+
+Work below 50% when you can. If Break Efficiency drops, stop and lower Awareness before you chip a valuable stone. At 75% or more, timed tool use can corrupt the bench ore. At 100%, timed processing stops for the day.
+
+The [beginner guide](/guides/beginner-guide/) lists working at high Awareness as a common 1.0 mistake. Pet the cat once per day, then sleep when the day is done.

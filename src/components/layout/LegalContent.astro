@@ -24,28 +24,40 @@ const year = new Date().getFullYear();
       </p>
       <h2>What We Cover</h2>
       <ul>
-        <li>Boss strategies and attack patterns</li>
-        <li>Item locations, stats, and crafting recipes</li>
-        <li>Active redeemable codes (updated daily)</li>
-        <li>Tier lists and build recommendations</li>
-        <li>Progression guides for new and returning players</li>
+        <li>Beginner progression and the 1.0 story walkthrough</li>
+        <li>Both 1.0 endings, including the post-1.0.6 Ending 2 fix</li>
+        <li>Awareness thresholds, Corruption, and workshop tools</li>
+        <li>Special stones such as the Pyramid Rock and Crystallising Stone</li>
+        <li>Gem effects, licences, and Day-1 reference tables</li>
       </ul>
-      <h2>Community-Driven</h2>
+      <h2>Unofficial Fan Wiki</h2>
       <p>
-        This wiki is maintained by volunteers. If you spot an error or have content to contribute,
-        join our Discord and let us know. All content is freely accessible — no account required.
+        This is an unofficial fan wiki for {game} by Light Worm / XD. Pages are written against the
+        1.0 Full Release and later patches. All content is freely accessible — no account required.
       </p>
       <h2>Contact</h2>
       <p>
-        Reach us via our{' '}
-        <a href={site.social.discord} target="_blank" rel="noopener noreferrer">
-          Discord server
-        </a>{' '}
-        or{' '}
-        <a href={site.social.official} target="_blank" rel="noopener noreferrer">
-          the game's official channels
-        </a>
-        .
+        {site.social.discord ? (
+          <>
+            Reach us via our{' '}
+            <a href={site.social.discord} target="_blank" rel="noopener noreferrer">
+              Discord server
+            </a>{' '}
+            or{' '}
+            <a href={site.social.official} target="_blank" rel="noopener noreferrer">
+              the game's official Steam page
+            </a>
+            .
+          </>
+        ) : (
+          <>
+            Reach the game through{' '}
+            <a href={site.social.official} target="_blank" rel="noopener noreferrer">
+              the official Steam page
+            </a>
+            . This wiki does not currently run a public Discord.
+          </>
+        )}
       </p>
     </>
   )
@@ -171,10 +183,18 @@ const year = new Date().getFullYear();
       </p>
       <h2>DMCA / Takedown</h2>
       <p>
-        If you believe any content on this site infringes your copyright, please contact us via our{' '}
-        <a href={site.social.discord} target="_blank" rel="noopener noreferrer">
-          Discord server
-        </a>{' '}
+        If you believe any content on this site infringes your copyright, please contact us through
+        the{' '}
+        <a href="/contact/">contact page</a>
+        {site.social.discord ? (
+          <>
+            {' '}
+            or our{' '}
+            <a href={site.social.discord} target="_blank" rel="noopener noreferrer">
+              Discord server
+            </a>
+          </>
+        ) : null}{' '}
         with a detailed description of the allegedly infringing material. We will review and respond
         to valid requests promptly.
       </p>
