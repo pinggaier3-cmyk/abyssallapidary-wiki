@@ -30,8 +30,13 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** Set to true on article pages for og:type=article. */
   article?: boolean;
-  /** When true, emit <meta name="robots" content="noindex"> to exclude from search. */
+  /** When true, emit a noindex robots tag to exclude the page from search. */
   noindex?: boolean;
+  /**
+   * With `noindex`, keep outbound links crawlable (`noindex, follow`).
+   * Default remains `noindex, nofollow` for fallback and empty-list pages.
+   */
+  noindexFollow?: boolean;
   /**
    * Real dimensions of `image` (px). Omitted for article covers whose size we
    * don't know — a WRONG og:image:width/height makes scrapers mis-crop the
@@ -80,6 +85,7 @@ const {
   jsonLd = [],
   article = false,
   noindex = false,
+  noindexFollow = false,
   titleSuffix,
   ogImageWidth,
   ogImageHeight,
@@ -178,7 +184,7 @@ const privacyLabel = consent?.privacyLabel ?? footerStrings.privacyPolicy ?? 'Pr
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? (
-      <meta name="robots" content="noindex, nofollow" />
+      <meta name="robots" content={noindexFollow ? 'noindex, follow' : 'noindex, nofollow'} />
     ) : (
       /* Google Discover large-image previews require explicit permission —
          without this, covers never surface as large preview images (v2.0). */

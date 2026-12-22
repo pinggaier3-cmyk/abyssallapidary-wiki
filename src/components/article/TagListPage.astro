@@ -12,7 +12,7 @@ import { type Locale } from '~/i18n/routing';
 import { getUi } from '~/i18n/ui';
 import { getEntriesByTag, localesForTag, parseEntryId, tagLabelFor } from '~/lib/content';
 import { pageTitle, simpleBreadcrumbJsonLd, urlListJsonLd } from '~/lib/seo';
-import { detailPath, homeUrl, tagPath, tagsPath } from '~/lib/url';
+import { detailPath, homeUrl, localizePath, tagPath, tagsPath } from '~/lib/url';
 import { siteUrl } from '~/config/site';
 
 interface Props {
@@ -26,8 +26,12 @@ const nav = ui.nav;
 const shared = ui.shared;
 
 const label = await tagLabelFor(tagSlug, locale);
-const title = label ?? tagSlug;
-const description = `${title} — ${shared.allTags} · ${ui.site.tagline}`;
+const tagPages = ui.tagPages;
+const tagPage =
+  tagSlug in tagPages ? tagPages[tagSlug as keyof typeof tagPages] : undefined;
+const heading = label ?? tagSlug;
+const title = tagPage?.title ?? heading;
+const description = tagPage?.intro ?? `${heading} — ${shared.allTags} · ${ui.site.tagline}`;
 
 const entries = await getEntriesByTag(tagSlug, locale);
 // Tag pages don't fall back — only offer languages where the tag exists.
@@ -35,7 +39,7 @@ const availableLocales = await localesForTag(tagSlug);
 
 const jsonLd = [
   urlListJsonLd({
-    name: title,
+    name: heading,
     items: entries.map((e) => {
       const parsed = parseEntryId(e.id);
       return {
@@ -44,7 +48,7 @@ const jsonLd = [
       };
     }),
   }),
-  simpleBreadcrumbJsonLd({ pageLabel: title, path: tagPath(tagSlug, locale), locale, homeLabel: nav.home }),
+  simpleBreadcrumbJsonLd({ pageLabel: heading, path: tagPath(tagSlug, locale), locale, homeLabel: nav.home }),
 ];
 ---
 
@@ -63,15 +67,29 @@ const jsonLd = [
         <span class="mx-1">/</span>
         <a href={tagsPath(locale)} class="hover:text-nav">{shared.allTags}</a>
         <span class="mx-1">/</span>
-        <span class="text-foreground">{title}</span>
+        <span class="text-foreground">{heading}</span>
       </nav>
       <div class="mt-2 flex items-center gap-3">
         <Icon name="lucide:tag" class="h-7 w-7 text-nav" />
-        <h1 class="text-3xl font-extrabold tracking-tight">#{title}</h1>
+        <h1 class="text-3xl font-extrabold tracking-tight">#{heading}</h1>
         <span class="rounded-full bg-muted px-2.5 py-0.5 text-sm text-muted-foreground">
           {entries.length} {shared.articlesCount}
         </span>
       </div>
+      {tagPage?.intro && <p class="mt-3 max-w-2xl text-muted-foreground">{tagPage.intro}</p>}
+      {
+        tagPage?.links && tagPage.links.length > 0 && (
+          <ul class="mt-4 flex flex-col gap-2">
+            {tagPage.links.map((link) => (
+              <li>
+                <a href={localizePath(link.href, locale)} class="text-sm font-medium text-nav hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </header>
 
     {

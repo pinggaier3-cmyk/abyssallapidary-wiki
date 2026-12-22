@@ -16,7 +16,7 @@ import { getUi } from '~/i18n/ui';
 import { getEntriesByCategory, parseEntryId } from '~/lib/content';
 import { toDealMerchants } from '~/lib/content-utils';
 import { itemListJsonLd, pageTitle, simpleBreadcrumbJsonLd } from '~/lib/seo';
-import { detailPath, homeUrl, listPath } from '~/lib/url';
+import { detailPath, homeUrl, listPath, localizePath } from '~/lib/url';
 
 interface Props {
   locale: Locale;
@@ -29,7 +29,14 @@ const ui = getUi(locale);
 const nav = ui.nav as Record<string, string>;
 const shared = ui.shared;
 const overview = (
-  ui.overview as Record<string, { overviewTitle: string; overviewDescription: string }>
+  ui.overview as Record<
+    string,
+    {
+      overviewTitle: string;
+      overviewDescription: string;
+      relatedLinks?: Array<{ label: string; href: string }>;
+    }
+  >
 )[category];
 const navItem = NAVIGATION_CONFIG.find((n) => n.key === category);
 
@@ -102,6 +109,19 @@ const jsonLd = [
         <h1 class="text-3xl font-extrabold tracking-tight">{title}</h1>
       </div>
       <p class="mt-2 max-w-2xl text-muted-foreground">{description}</p>
+      {
+        overview?.relatedLinks && overview.relatedLinks.length > 0 && (
+          <ul class="mt-4 flex flex-col gap-2">
+            {overview.relatedLinks.map((link) => (
+              <li>
+                <a href={localizePath(link.href, locale)} class="text-sm font-medium text-nav hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </header>
 
     {

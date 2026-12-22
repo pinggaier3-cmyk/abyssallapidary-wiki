@@ -3,7 +3,7 @@
   "site": {
     "name": "Abyssal Lapidary Wiki",
     "shortName": "AL Wiki",
-    "description": "Abyssal Lapidary wiki for the 1.0 Full Release: walkthrough, endings, Awareness, Corruption, tools, and gem effects. Updated for patch 1.0.7.",
+    "description": "Unofficial Abyssal Lapidary Wiki: Pyramid Rock, special stones, gem effects, all 25 tools, and the 1.0 story walkthrough. Updated for patch 1.0.7.",
     "tagline": "1.0 Full Release guides for Vermilion House",
     "legalNotice": "Unofficial fan wiki for Abyssal Lapidary by Light Worm / XD. Not affiliated with or endorsed by the developer or publisher."
   },
@@ -141,7 +141,17 @@
   "overview": {
     "guides": {
       "overviewTitle": "Abyssal Lapidary Guides",
-      "overviewDescription": "Beginner guide and 1.0 Full Release walkthrough for Abyssal Lapidary, written for licences and story handoffs rather than outdated demo routes."
+      "overviewDescription": "Beginner guide and 1.0 Full Release walkthrough for Abyssal Lapidary, written for licences and story handoffs rather than outdated demo routes.",
+      "relatedLinks": [
+        {
+          "label": "Abyssal Lapidary 1.0 story walkthrough",
+          "href": "/guides/walkthrough/"
+        },
+        {
+          "label": "Abyssal Lapidary tools explained",
+          "href": "/tools/tools-explained/"
+        }
+      ]
     },
     "endings": {
       "overviewTitle": "Abyssal Lapidary Endings",
@@ -153,26 +163,52 @@
     },
     "stones": {
       "overviewTitle": "Abyssal Lapidary Special Stones",
-      "overviewDescription": "Pyramid Rock (Stone of Erasure) and Crystallising Stone explained for Abyssal Lapidary 1.0, including what is still unconfirmed."
+      "overviewDescription": "Abyssal Lapidary special stones for 1.0: Pyramid Rock (Stone of Erasure) and Crystallising Stone, with confirmed facts and what is still unconfirmed.",
+      "relatedLinks": [
+        {
+          "label": "Abyssal Lapidary Pyramid Rock: Stone of Erasure",
+          "href": "/stones/pyramid-rock/"
+        },
+        {
+          "label": "Abyssal Lapidary Crystallising Stone",
+          "href": "/stones/crystallising-stone/"
+        },
+        {
+          "label": "Abyssal Lapidary tools explained: all 25 workshop tools",
+          "href": "/tools/tools-explained/"
+        }
+      ]
     },
     "tools": {
       "overviewTitle": "Abyssal Lapidary Tools",
-      "overviewDescription": "All 25 Abyssal Lapidary workshop tools with function, price, and licence tier from the 1.0 tool database."
+      "overviewDescription": "All 25 Abyssal Lapidary workshop tools with function, price, and licence tier from the 1.0 tool database.",
+      "relatedLinks": [
+        {
+          "label": "Abyssal Lapidary tools explained: all 25 workshop tools",
+          "href": "/tools/tools-explained/"
+        }
+      ]
     },
     "gems": {
       "overviewTitle": "Abyssal Lapidary Gems",
-      "overviewDescription": "Gem effects, power scaling, and notable minerals in Abyssal Lapidary 1.0 Full Release."
+      "overviewDescription": "Abyssal Lapidary gem effects for 1.0: power scaling by quality, jewellery rules, and notable minerals from the Full Release.",
+      "relatedLinks": [
+        {
+          "label": "Abyssal Lapidary gem effects list",
+          "href": "/gems/gem-effects/"
+        }
+      ]
     }
   },
   "home": {
     "meta": {
-      "title": "Abyssal Lapidary Wiki & 1.0 Guide",
-      "description": "Abyssal Lapidary wiki for the 1.0 Full Release: walkthrough, endings, Awareness, Corruption, tools, and gem effects. Updated for patch 1.0.7."
+      "title": "Abyssal Lapidary Wiki: Pyramid Rock, Stones, Tools & Story",
+      "description": "Unofficial Abyssal Lapidary Wiki: Pyramid Rock, special stones, gem effects, all 25 tools, and the 1.0 story walkthrough. Updated for patch 1.0.7."
     },
     "hero": {
       "badge": "1.0 Full Release · updated for 1.0.7",
       "title": "Abyssal Lapidary Wiki",
-      "description": "Unofficial Abyssal Lapidary wiki for the 1.0 Full Release on Steam (December 9, 2026). Walkthrough, both endings, Awareness, Corruption, all 25 tools, and gem effects — written after the December 14 Ending 2 patch.",
+      "description": "Unofficial Abyssal Lapidary Wiki for the 1.0 Full Release on Steam. Pyramid Rock and special stones, gem effects, all 25 tools, and the story walkthrough — updated for patch 1.0.7.",
       "ctaPrimary": "Play on Steam",
       "ctaSecondary": "All Endings",
       "videoId": ""
@@ -193,8 +229,8 @@
         },
         {
           "number": "2",
-          "title": "1.0 Walkthrough",
-          "description": "Eight stages from Copper to Master. Story days wait for licences, not a fixed calendar.",
+          "title": "1.0 Story Walkthrough",
+          "description": "Eight-stage Abyssal Lapidary story route from Copper to Master. Story days wait for licences, not a fixed calendar.",
           "icon": "lucide:map",
           "href": "/guides/walkthrough/"
         },
@@ -207,8 +243,8 @@
         },
         {
           "number": "4",
-          "title": "All 25 Tools",
-          "description": "Every workshop tool with function, price, and licence tier from the 1.0 database.",
+          "title": "Abyssal Lapidary Tools Explained",
+          "description": "All 25 Abyssal Lapidary workshop tools with function, price, and licence tier from the 1.0 database.",
           "icon": "lucide:hammer",
           "href": "/tools/tools-explained/"
         }
@@ -227,12 +263,20 @@
           "href": "/mechanics/corruption/"
         },
         {
-          "label": "Pyramid Rock",
+          "label": "Abyssal Lapidary Pyramid Rock",
           "href": "/stones/pyramid-rock/"
         },
         {
-          "label": "Gem Effects List",
+          "label": "Abyssal Lapidary tools explained",
+          "href": "/tools/tools-explained/"
+        },
+        {
+          "label": "Abyssal Lapidary gem effects list",
           "href": "/gems/gem-effects/"
+        },
+        {
+          "label": "Abyssal Lapidary story walkthrough",
+          "href": "/guides/walkthrough/"
         }
       ]
     },
@@ -321,8 +365,8 @@
         },
         {
           "order": 4,
-          "name": "Key Stones",
-          "description": "Special Abyssal Lapidary minerals players search for after launch.",
+          "name": "Pyramid Rock and special stones",
+          "description": "Open the Abyssal Lapidary Pyramid Rock page for the Stone of Erasure event, then the stones list for Crystallising Stone.",
           "href": "/stones/pyramid-rock/",
           "displayType": "labeled-cards",
           "highlights": [
@@ -403,6 +447,22 @@
       "description": "Bookmark this unofficial Abyssal Lapidary wiki and check back after patches. Demo-era guides miss endings, Master Licence, and post-December 14 fixes.",
       "primary": "Play Abyssal Lapidary on Steam",
       "secondary": "Join the community"
+    }
+  },
+  "tagPages": {
+    "story": {
+      "title": "Abyssal Lapidary Story Guide Pages",
+      "intro": "There is no separate lore page. Abyssal Lapidary story progress follows licences and story handoffs. Start with the 1.0 walkthrough, then read the endings guide before the coronation.",
+      "links": [
+        {
+          "label": "Abyssal Lapidary 1.0 story walkthrough",
+          "href": "/guides/walkthrough/"
+        },
+        {
+          "label": "Abyssal Lapidary endings guide",
+          "href": "/endings/all-endings/"
+        }
+      ]
     }
   },
   "footer": {

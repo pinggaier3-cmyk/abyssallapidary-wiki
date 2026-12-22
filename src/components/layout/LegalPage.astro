@@ -13,13 +13,37 @@ interface Props {
   locale: Locale;
   title: string;
   description?: string;
+  /** Optional document title when the visible H1 should stay generic. */
+  seoTitle?: string;
+  /** Exclude the page from search while leaving the URL reachable. */
+  noindex?: boolean;
+  /** With noindex, keep outbound links crawlable. */
+  noindexFollow?: boolean;
+  /** Pass an empty string to keep the document title unsuffixed. */
+  titleSuffix?: string;
   /** ISO date string for "last updated". */
   lastUpdated?: string;
 }
-const { locale, title, description = `${title} for ${site.name}.`, lastUpdated } = Astro.props;
+const {
+  locale,
+  title,
+  description = `${title} for ${site.name}.`,
+  seoTitle,
+  noindex = false,
+  noindexFollow = false,
+  titleSuffix,
+  lastUpdated,
+} = Astro.props;
 ---
 
-<LocaleLayout locale={locale} title={title} description={description}>
+<LocaleLayout
+  locale={locale}
+  title={seoTitle ?? title}
+  description={description}
+  noindex={noindex}
+  noindexFollow={noindexFollow}
+  titleSuffix={titleSuffix}
+>
   <article class="mx-auto max-w-3xl">
     <h1 class="text-3xl font-extrabold tracking-tight md:text-4xl">{title}</h1>
     {lastUpdated && <p class="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>}
