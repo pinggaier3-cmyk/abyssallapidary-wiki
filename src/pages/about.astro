@@ -4,6 +4,15 @@ import LegalContent from '~/components/layout/LegalContent.astro';
 import { defaultLocale } from '~/i18n/routing';
 ---
 
-<LegalPage locale={defaultLocale} title="About" lastUpdated="2026-08-11">
+<LegalPage
+  locale={defaultLocale}
+  title="About"
+  seoTitle="Site notes"
+  description="Notes about this unofficial fan site, what it covers, and how to reach the game."
+  noindex={true}
+  noindexFollow={true}
+  titleSuffix=""
+  lastUpdated="2026-08-11"
+>
   <LegalContent page="about" />
 </LegalPage>

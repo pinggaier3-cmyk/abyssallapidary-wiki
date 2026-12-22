@@ -21,6 +21,10 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   article?: boolean;
   noindex?: boolean;
+  /** With noindex, emit `noindex, follow` instead of `noindex, nofollow`. */
+  noindexFollow?: boolean;
+  /** Forwarded to BaseLayout; empty string suppresses the site-name suffix. */
+  titleSuffix?: string;
   /** Locales this page exists in — passed to the language switcher (tag pages). */
   availableLocales?: readonly Locale[];
   /** Locale of the MAIN content (servedLocale) — fixes <html lang> on fallback pages. */
