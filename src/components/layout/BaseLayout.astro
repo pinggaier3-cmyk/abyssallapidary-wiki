@@ -170,10 +170,11 @@ const privacyLabel = consent?.privacyLabel ?? footerStrings.privacyPolicy ?? 'Pr
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4724448494144505"
       crossorigin="anonymous"></script>
-    {/* pnpm gen-assets regenerates these in place with the live brand color.
-        SVG first (sharp modern browsers), 32px PNG fallback; the legacy
-        favicon.ico stays in public/ but is never referenced (sharp can't
-        emit ICO — see scripts/gen-assets.ts). */}
+    {/* pnpm gen-assets regenerates the SVG/PNG set in place with the live
+        brand color. favicon.ico is the classic /favicon.ico request target
+        (crawlers and older clients still hit it even when SVG/PNG links
+        exist); keep it alongside the sharper SVG and 32px PNG. */}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
