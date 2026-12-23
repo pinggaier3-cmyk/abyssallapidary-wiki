@@ -248,4 +248,39 @@ describe('SEO helpers', () => {
       expect(page).toContain('noindex={entry.data.noindex || isFallback}');
     });
   });
+
+  describe('favicon.ico (contract)', () => {
+    it('ships a real multi-size ICO so /favicon.ico is not a 404', () => {
+      const ico = readFileSync(fileURLToPath(new URL('../public/favicon.ico', import.meta.url)));
+      expect(ico.subarray(0, 4).equals(Buffer.from([0x00, 0x00, 0x01, 0x00]))).toBe(true);
+      const count = ico.readUInt16LE(4);
+      expect(count).toBeGreaterThanOrEqual(2);
+      const sizes = new Set<number>();
+      for (let i = 0; i < count; i++) {
+        const o = 6 + i * 16;
+        const width = ico[o] === 0 ? 256 : ico[o];
+        const height = ico[o + 1] === 0 ? 256 : ico[o + 1];
+        expect(width).toBe(height);
+        sizes.add(width);
+        const bytes = ico.readUInt32LE(o + 8);
+        const offset = ico.readUInt32LE(o + 12);
+        expect(offset + bytes).toBeLessThanOrEqual(ico.length);
+        // PNG-in-ICO payload (modern browsers + crawlers).
+        expect(ico.subarray(offset, offset + 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))).toBe(
+          true,
+        );
+      }
+      expect(sizes.has(16)).toBe(true);
+      expect(sizes.has(32)).toBe(true);
+    });
+
+    it('BaseLayout and RootGateway reference /favicon.ico without dropping SVG/PNG icons', () => {
+      for (const rel of ['src/components/layout/BaseLayout.astro', 'src/components/RootGateway.astro']) {
+        const html = src(rel);
+        expect(html).toContain('<link rel="icon" href="/favicon.ico" sizes="any" />');
+        expect(html).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml" />');
+        expect(html).toContain('<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />');
+      }
+    });
+  });
 });
