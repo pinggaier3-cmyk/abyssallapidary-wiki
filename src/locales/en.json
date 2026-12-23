@@ -181,10 +181,10 @@
     },
     "tools": {
       "overviewTitle": "Abyssal Lapidary Tools",
-      "overviewDescription": "All 25 Abyssal Lapidary workshop tools with function, price, and licence tier from the 1.0 tool database.",
+      "overviewDescription": "All 25 Abyssal Lapidary workshop tools with stats, licence unlock paths, prices, and sourced upgrade priorities from the 1.0 tool database.",
       "relatedLinks": [
         {
-          "label": "Abyssal Lapidary tools explained: all 25 workshop tools",
+          "label": "Abyssal Lapidary Tools Explained — Full Tier List, Stats & Unlock Guide",
           "href": "/tools/tools-explained/"
         }
       ]
@@ -244,7 +244,7 @@
         {
           "number": "4",
           "title": "Abyssal Lapidary Tools Explained",
-          "description": "All 25 Abyssal Lapidary workshop tools with function, price, and licence tier from the 1.0 database.",
+          "description": "All 25 workshop tools with hardness and toughness stats, licence unlock paths, prices, and sourced upgrade priorities.",
           "icon": "lucide:hammer",
           "href": "/tools/tools-explained/"
         }
@@ -267,7 +267,7 @@
           "href": "/stones/pyramid-rock/"
         },
         {
-          "label": "Abyssal Lapidary tools explained",
+          "label": "Abyssal Lapidary tools explained: stats and unlocks",
           "href": "/tools/tools-explained/"
         },
         {

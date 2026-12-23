@@ -1,10 +1,10 @@
 ---
-title: 'Abyssal Lapidary Tools Explained: All 25 Tools'
-description: 'All 25 Abyssal Lapidary tools with function, price, and licence tier. Hardness and toughness matching, upgrades, and 1.0 shop sources for the Full Release.'
+title: 'Abyssal Lapidary Tools Explained — Full Tier List, Stats & Unlock Guide'
+description: 'Abyssal Lapidary tool progression: all 25 workshop tools with hardness and toughness stats, licence unlock paths, prices, and sourced upgrade priorities.'
 category: 'tools'
 image: '../../../../assets/covers/en-tools-tools-explained.png'
 date: 2026-12-19
-lastModified: 2026-12-19
+lastModified: 2026-12-23
 gameVersion: '1.0.7'
 tags: ['tools', 'upgrades', 'workshop', 'licences']
 summary: 'Abyssal Lapidary 1.0 has 25 tools in the community tool database, from the starting Point Chisel to the Ruby Brass Piercer. A tool works a mineral easily when both Hardness and Toughness ratings are at least the mineral ratings. The Head Loupe is an inspection mode, not a shop tool. No 1.0 source gives a ranked optimal upgrade order.'
@@ -23,41 +23,47 @@ import Callout from '~/components/mdx/Callout.astro';
 
 This Abyssal Lapidary tools list covers all **25** tools in the community tool database for the 1.0 Full Release. Prices and licence tiers come from that database. Patch 1.0.6 adjusted corruption-tool prices; recheck those shop numbers in-game if a later hotfix moved them.
 
+No public 1.0 source gives a ranked S/A/B tool tier list or an optimal upgrade order. The comparison below is a licence-and-role overview: unlock method, stats or role, and the sourced upgrade priority already used on the [beginner guide](/guides/beginner-guide/).
+
 ## How do tool ratings work?
 
 A tool works a mineral easily when **both** its Hardness Rating and Toughness Rating are at least the mineral's. One level lower is very inefficient. Two or more levels lower does nothing.
 
 The **Head Loupe** is an inspection mode (a control binding), not a shop tool. The Red of Desire achievement needs it. Use `F` for the Head Loupe, as covered in the [beginner guide](/guides/beginner-guide/).
 
-## What are all 25 Abyssal Lapidary tools?
+Set the rating (`Q`/`E`) to the **host rock**, so the gem shows the red **INVALID** and the tool cannot damage it. Overpowered tools chip gems. After any upgrade, test on junk rock.
 
-| Tool | What it does | Price / source |
-| --- | --- | --- |
-| Point Chisel | High hardness, low toughness. H2/T1, range 10 cm | Starting kit |
-| Gouge | Low hardness, high toughness. H1/T2 | Starting kit (listed 90) |
-| Brush | Cleans and recycles fragments | Starting kit |
-| Long-Nose Pliers | Extracts relics and removes growths | Starting kit (listed 180) |
-| Hammer | Large-scale breaking, H2/T1, range 16 cm, efficiency 50% | 100, Copper |
-| Shovel | Large-area removal, H1/T2, range 16 cm | 100, Copper |
-| Hand Drill | Precise; switches between hardness and toughness modes. H2/T2, range 4 cm | 400, Copper |
-| Nodule Sounding Hammer | Detects stress nodules | 400, Copper |
-| Fretsaw | Clean flat cuts; needs blades (7 blade types) | 200, Copper |
-| Survey Torch | Sees minerals inside ore, range 4 cm | 180; given by Oliver, Relic Buyer |
-| Atomiser | Acid etching or suppressant canisters | 500, Silver |
-| Relic Compass | Detects hidden relics | 500, Silver |
-| Corruption Gauge | Measures Corruption | 1,000, Gold |
-| Dynamite | Single use, 40 | Gold |
-| Precision Chisel | H3/T3 | 3,200, Quartz |
-| Safety Dynamite | Single use, less damage to gems | 120, Quartz |
-| Camera | Records anomalies | Given by the Anomaly Researcher |
-| Fuel Blowtorch | Heat treatment | 5,200, Emerald |
-| Polishing Stone | Removes surface damage only; minimum damage 8% | 2,600, Emerald |
-| Purification Spike | Removes Corruption; insertion damage 15% | 800, Emerald |
-| Fragment Recycler | Auto-collects fragments, 1.5× | 7,800, Emerald |
-| Transilluminator | Scans ore interior; 4 cores (Damage, Colour, Mineral Type, Quality) | 6,800, Emerald |
-| Quickening Detector | Measures quickening | 6,800, Emerald |
-| Syringe | Repair grease canisters (6 grades) | 10,400, Sapphire |
-| Brass Piercer | Injects or extracts Corruption | 15,600, Ruby |
+## Which tools unlock at each licence, and what are their stats?
+
+| Tool | Unlock method | Stats / role | Upgrade priority |
+| --- | --- | --- | --- |
+| Point Chisel | Starting kit | High hardness, low toughness. H2/T1, range 10 cm | Use first; match to the host rock |
+| Gouge | Starting kit (listed 90) | Low hardness, high toughness. H1/T2 | Use first; match to the host rock |
+| Brush | Starting kit | Cleans and recycles fragments | Keep fragments; upgrades spend ore fragments and metal |
+| Long-Nose Pliers | Starting kit (listed 180) | Extracts relics and removes growths | Starting kit |
+| Hammer | 100 coins, Copper | Large-scale breaking, H2/T1, range 16 cm, efficiency 50% | Match to host rock; wider footprint can chip nearby gems |
+| Shovel | 100 coins, Copper | Large-area removal, H1/T2, range 16 cm | Match to host rock |
+| Hand Drill | 400 coins, Copper | Precise; switches hardness and toughness modes. H2/T2, range 4 cm | Match modes; delay heavy upgrades for Domefall Metal (H7/T7) |
+| Nodule Sounding Hammer | 400 coins, Copper | Detects stress nodules | Copper shop |
+| Fretsaw | 200 coins, Copper | Clean flat cuts; needs blades (7 blade types) | Copper shop |
+| Survey Torch | 180 coins; given by Oliver, Relic Buyer | Sees minerals inside ore, range 4 cm | Inspection before raw power |
+| Atomiser | 500 coins, Silver | Acid etching or suppressant canisters | Silver shop |
+| Relic Compass | 500 coins, Silver | Detects hidden relics | Wait until you hunt relics |
+| Corruption Gauge | 1,000 coins, Gold | Measures Corruption | When measuring Corruption |
+| Dynamite | Single use, 40 coins, Gold | Single use | Gold shop; set-to effects ignore Awareness Taint Resistance |
+| Precision Chisel | 3,200 coins, Quartz | H3/T3 | Delay; not a day-one buy |
+| Safety Dynamite | Single use, 120 coins, Quartz | Single use, less damage to gems | Quartz shop |
+| Camera | Given by the Anomaly Researcher | Records anomalies | NPC gift |
+| Fuel Blowtorch | 5,200 coins, Emerald | Heat treatment | Emerald shop |
+| Polishing Stone | 2,600 coins, Emerald | Removes surface damage only; minimum damage 8% | Emerald shop |
+| Purification Spike | 800 coins, Emerald | Removes Corruption; insertion damage 15% | When removing Corruption |
+| Fragment Recycler | 7,800 coins, Emerald | Auto-collects fragments, 1.5× | Emerald shop |
+| Transilluminator | 6,800 coins, Emerald | Scans ore interior; 4 cores (Damage, Colour, Mineral Type, Quality) | Emerald shop |
+| Quickening Detector | 6,800 coins, Emerald | Measures quickening | Emerald shop |
+| Syringe | 10,400 coins, Sapphire | Repair grease canisters (6 grades) | Sapphire shop |
+| Brass Piercer | 15,600 coins, Ruby | Injects or extracts Corruption | Ruby shop |
+
+Shop timing follows licence gates on the [walkthrough](/guides/walkthrough/). Gem effects that change Ore Tool Use Speed, such as Cobalt Spinel ×1.12, are on the [gem effects list](/gems/gem-effects/).
 
 1.0 added polishing, heat treatment, and corruption processing. Fuel Blowtorch is the heat-treatment tool. Polishing Stone removes surface damage only. Purification Spike, Corruption Gauge, and Brass Piercer sit on the [Corruption guide](/mechanics/corruption/).
 
@@ -75,14 +81,16 @@ Awareness thresholds are on the [Awareness guide](/mechanics/awareness/). Nightm
 
 ## How should you upgrade tools in 1.0?
 
-Upgrade lines: handling speed, max durability, hardness/toughness rating, break efficiency. Full tier costs are not reproduced here because this Day-1 page only uses the verified tool table.
+Upgrade lines: handling speed, max durability, hardness/toughness rating, break efficiency. Full tier costs are not reproduced here because this page only uses the verified tool table.
 
 <Callout type="info" title="No ranked 1.0 upgrade order">
 No source gives a ranked optimal upgrade order for 1.0. Inspection before raw power is the sourced priority: Head Loupe, then Survey Torch, then Relic Compass when you hunt relics. After an upgrade, test on junk rock.
 </Callout>
 
-Keep fragments instead of selling them; upgrades spend ore fragments and metal. A demo-era community tip says buying a durability upgrade also repairs the tool. Label that as demo-era unless you confirm it in 1.0.
+Keep fragments instead of selling them; upgrades spend ore fragments and metal. Sweep broken Malachite or Pyrite debris with the Brush for Base Metals. Whole metal ores in storage do not count as Base Metals for upgrades. A demo-era community tip says buying a durability upgrade also repairs the tool. Label that as demo-era unless you confirm it in 1.0.
+
+One 1.0 tips source advises storing Domefall Metal (H7/T7) early instead of spending heavily on Hand Drill upgrades just to break it for ordinary Base Metals.
 
 A conflicting competitor claim lists "Precision chisel and gouge" for days 1–3. Precision Chisel is Quartz, 3,200 coins. That early line probably means the Point Chisel.
 
-Licence gates for shop tiers follow the [walkthrough](/guides/walkthrough/). Gem effects that change Ore Tool Use Speed, such as Cobalt Spinel ×1.12, are on the [gem effects list](/gems/gem-effects/).
+Licence gates for shop tiers follow the [walkthrough](/guides/walkthrough/). Pyramid Rock tool matching is covered with the other special stones on the [Pyramid Rock page](/stones/pyramid-rock/).
