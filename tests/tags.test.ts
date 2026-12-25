@@ -2,7 +2,12 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { videoObjectJsonLd, urlListJsonLd, imageObjectJsonLd } from '~/lib/seo';
 import { slugifyTag, tagPath, tagsPath, recentPath } from '~/lib/url';
-import { isThinTagPage, THIN_TAG_ARTICLE_MAX } from '~/lib/thin-tags';
+import {
+  isThinTagPage,
+  shouldNoindexTagPage,
+  tagSlugMatchesArticleSlug,
+  THIN_TAG_ARTICLE_MAX,
+} from '~/lib/thin-tags';
 
 describe('slugifyTag', () => {
   it('lowercases and hyphenates whitespace', () => {
@@ -34,18 +39,29 @@ describe('thin tag pages', () => {
     expect(isThinTagPage(2)).toBe(false);
   });
 
-  it('TagListPage emits noindex, follow for thin tags', () => {
-    const page = readFileSync(new URL('../src/components/article/TagListPage.astro', import.meta.url), 'utf8');
-    expect(page).toContain('isThinTagPage(entries.length)');
-    expect(page).toContain('noindex={thinTag}');
-    expect(page).toContain('noindexFollow={thinTag}');
+  it('noindexes a tag whose slug matches a dedicated article slug', () => {
+    const articleSlugs = new Set(['corruption', 'awareness', 'walkthrough', 'pyramid-rock']);
+    expect(tagSlugMatchesArticleSlug('corruption', articleSlugs)).toBe(true);
+    expect(tagSlugMatchesArticleSlug('story', articleSlugs)).toBe(false);
+    // 2-article /tags/corruption/ still collides with /mechanics/corruption/.
+    expect(shouldNoindexTagPage(2, 'corruption', articleSlugs)).toBe(true);
+    // /tags/story/ has 2 articles and no matching article slug — keep indexable.
+    expect(shouldNoindexTagPage(2, 'story', articleSlugs)).toBe(false);
+    expect(shouldNoindexTagPage(3, 'tools', articleSlugs)).toBe(false);
   });
 
-  it('astro.config.ts excludes thin tag URLs from the sitemap', () => {
+  it('TagListPage emits noindex, follow for thin or colliding tags', () => {
+    const page = readFileSync(new URL('../src/components/article/TagListPage.astro', import.meta.url), 'utf8');
+    expect(page).toContain('shouldNoindexTagPage(entries.length, tagSlug, articleSlugs)');
+    expect(page).toContain('noindex={noindexTag}');
+    expect(page).toContain('noindexFollow={noindexTag}');
+  });
+
+  it('astro.config.ts excludes thin and colliding tag URLs from the sitemap', () => {
     const config = readFileSync(new URL('../astro.config.ts', import.meta.url), 'utf8');
     expect(config).toContain("from './src/lib/thin-tags'");
     expect(config).toContain("from './src/lib/slugify-tag'");
-    expect(config).toContain('isThinTagPage(count)');
+    expect(config).toContain('shouldNoindexTagPage(count, slug, articleSlugs)');
     expect(config).toContain('/tags/${slug}');
   });
 });

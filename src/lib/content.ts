@@ -16,6 +16,7 @@ export {
   getRelatedEntries,
   getTagsWithCounts,
   getEntriesByTag,
+  getPublishedArticleSlugs,
   tagLabelFor,
   localesForTag,
   type WikiEntry,
