@@ -218,6 +218,22 @@ export async function getEntriesByTag(tagSlug: string, locale: Locale): Promise<
 }
 
 /**
+ * Published article slugs in a locale. Tag pages use this to noindex
+ * `/tags/<slug>/` when a dedicated article already owns that slug.
+ */
+export async function getPublishedArticleSlugs(locale: Locale): Promise<Set<string>> {
+  const all = await getCollection('wiki');
+  const slugs = new Set<string>();
+  for (const e of all) {
+    if (!isPublished(e)) continue;
+    const parsed = parseEntryId(e.id);
+    if (parsed?.locale !== locale) continue;
+    slugs.add(parsed.slug);
+  }
+  return slugs;
+}
+
+/**
  * All locales where at least one article carries this tag slug.
  * Used to build hreflang alternates that never point at a 404
  * (tag pages don't fall back to English).

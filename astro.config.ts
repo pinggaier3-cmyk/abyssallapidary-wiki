@@ -10,7 +10,7 @@ import { locales, defaultLocale } from './src/i18n/routing';
 import { CONTENT_TYPES } from './src/config/navigation';
 import { fallbackDetailPaths } from './src/lib/fallback-paths';
 import { landingLinkEnabled } from './src/config/project';
-import { isThinTagPage } from './src/lib/thin-tags';
+import { shouldNoindexTagPage } from './src/lib/thin-tags';
 import { slugifyTag } from './src/lib/slugify-tag';
 
 /**
@@ -66,6 +66,7 @@ function buildLastmodMap(
 ): Map<string, string> {
   const map = new Map<string, string>();
   const tagCounts = new Map<string, Map<string, number>>();
+  const articleSlugsByLocale = new Map<string, Set<string>>();
   const base = path.resolve('./src/content/wiki');
   if (!fs.existsSync(base)) return map;
 
@@ -98,6 +99,10 @@ function buildLastmodMap(
         localeTagCounts.set(slug, (localeTagCounts.get(slug) ?? 0) + 1);
       }
       tagCounts.set(tagLocale, localeTagCounts);
+      const localeArticleSlugs = articleSlugsByLocale.get(tagLocale) ?? new Set<string>();
+      const articleSlug = relForTags.split(path.sep).slice(2).join('/');
+      if (articleSlug) localeArticleSlugs.add(articleSlug);
+      articleSlugsByLocale.set(tagLocale, localeArticleSlugs);
       const lm = fm.match(/^lastModified:\s*(.+)$/m)?.[1]?.trim();
       const dt = fm.match(/^date:\s*(.+)$/m)?.[1]?.trim();
       const iso = (lm || dt || '').replace(/['"]/g, '');
@@ -180,11 +185,15 @@ function buildLastmodMap(
   // must stay out of the sitemap.
   noindexPaths.add('/about');
 
-  // One-article tag pages duplicate a core article. TagListPage renders
-  // them `noindex, follow`; keep the same URLs out of the sitemap.
+  // One-article tag pages duplicate a core article. A tag slug that matches
+  // a dedicated article slug (e.g. /tags/corruption/ vs /mechanics/corruption/)
+  // collides even with 2+ articles. TagListPage renders those URLs
+  // `noindex, follow`; keep the same URLs out of the sitemap. Tags that do
+  // not match an article slug, such as /tags/story/, stay listed.
   for (const [loc, counts] of tagCounts) {
+    const articleSlugs = articleSlugsByLocale.get(loc) ?? new Set<string>();
     for (const [slug, count] of counts) {
-      if (!isThinTagPage(count)) continue;
+      if (!shouldNoindexTagPage(count, slug, articleSlugs)) continue;
       noindexPaths.add(loc === defaultLocale ? `/tags/${slug}` : `/${loc}/tags/${slug}`);
     }
   }

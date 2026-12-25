@@ -10,11 +10,17 @@ import LocaleLayout from '~/components/layout/LocaleLayout.astro';
 import ArticleCover from '~/components/article/ArticleCover.astro';
 import { type Locale } from '~/i18n/routing';
 import { getUi } from '~/i18n/ui';
-import { getEntriesByTag, localesForTag, parseEntryId, tagLabelFor } from '~/lib/content';
+import {
+  getEntriesByTag,
+  getPublishedArticleSlugs,
+  localesForTag,
+  parseEntryId,
+  tagLabelFor,
+} from '~/lib/content';
 import { pageTitle, simpleBreadcrumbJsonLd, urlListJsonLd } from '~/lib/seo';
 import { detailPath, homeUrl, localizePath, tagPath, tagsPath } from '~/lib/url';
 import { siteUrl } from '~/config/site';
-import { isThinTagPage } from '~/lib/thin-tags';
+import { shouldNoindexTagPage } from '~/lib/thin-tags';
 
 interface Props {
   locale: Locale;
@@ -37,10 +43,11 @@ const description = tagPage?.intro ?? `${heading} — ${shared.allTags} · ${ui.
 const entries = await getEntriesByTag(tagSlug, locale);
 // Tag pages don't fall back — only offer languages where the tag exists.
 const availableLocales = await localesForTag(tagSlug);
-// One-article tag pages duplicate the core article and have been indexed
-// while those core URLs sat in "Crawled - currently not indexed". Keep the
-// URL reachable, but ask Google not to index the thin duplicate.
-const thinTag = isThinTagPage(entries.length);
+// One-article tag pages duplicate the core article. A tag slug that matches
+// a dedicated article slug (e.g. corruption) collides even with 2+ articles.
+// Keep the URL reachable, but ask Google not to index the competing tag.
+const articleSlugs = await getPublishedArticleSlugs(locale);
+const noindexTag = shouldNoindexTagPage(entries.length, tagSlug, articleSlugs);
 
 const jsonLd = [
   urlListJsonLd({
@@ -64,8 +71,8 @@ const jsonLd = [
   alternates={alternates}
   jsonLd={jsonLd}
   availableLocales={availableLocales}
-  noindex={thinTag}
-  noindexFollow={thinTag}
+  noindex={noindexTag}
+  noindexFollow={noindexTag}
 >
   <div class="space-y-6">
     <header>
