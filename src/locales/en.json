@@ -3,7 +3,7 @@
   "site": {
     "name": "Abyssal Lapidary Wiki",
     "shortName": "AL Wiki",
-    "description": "Unofficial Abyssal Lapidary Wiki: Pyramid Rock, special stones, gem effects, all 25 tools, and the 1.0 story walkthrough. Updated for patch 1.0.7.",
+    "description": "Unofficial Abyssal Lapidary wiki: special stones, all 25 tools, Awareness mechanics, and both 1.0 endings. Updated for patch 1.0.7.",
     "tagline": "1.0 Full Release guides for Vermilion House",
     "legalNotice": "Unofficial fan wiki for Abyssal Lapidary by Light Worm / XD. Not affiliated with or endorsed by the developer or publisher."
   },
@@ -154,12 +154,36 @@
       ]
     },
     "endings": {
-      "overviewTitle": "Abyssal Lapidary Endings",
-      "overviewDescription": "Both Abyssal Lapidary 1.0 endings: The Boundless Black Pool and Forget Me Not, including the 1.0.6 Ending 2 trigger fix."
+      "overviewTitle": "Abyssal Lapidary Endings: Black Pool or Forget Me Not",
+      "overviewDescription": "Both Abyssal Lapidary 1.0 endings: Black Pool by default, or Forget Me Not if both conditions are done before coronation. Patch 1.0.6 fixed Ending 2.",
+      "relatedLinks": [
+        {
+          "label": "Abyssal Lapidary endings guide: Black Pool and Forget Me Not",
+          "href": "/endings/all-endings/"
+        },
+        {
+          "label": "Abyssal Lapidary Awareness: what happens after 50%",
+          "href": "/mechanics/awareness/"
+        },
+        {
+          "label": "Abyssal Lapidary 1.0 story walkthrough",
+          "href": "/guides/walkthrough/"
+        }
+      ]
     },
     "mechanics": {
       "overviewTitle": "Abyssal Lapidary Mechanics",
-      "overviewDescription": "Awareness thresholds and Corruption rules for Abyssal Lapidary 1.0, with sourced numbers from the Full Release."
+      "overviewDescription": "Awareness thresholds and Corruption rules for Abyssal Lapidary 1.0, with sourced numbers from the Full Release.",
+      "relatedLinks": [
+        {
+          "label": "Abyssal Lapidary Awareness: what happens after 50%",
+          "href": "/mechanics/awareness/"
+        },
+        {
+          "label": "Abyssal Lapidary Corruption guide",
+          "href": "/mechanics/corruption/"
+        }
+      ]
     },
     "stones": {
       "overviewTitle": "Abyssal Lapidary Special Stones",
@@ -184,7 +208,7 @@
       "overviewDescription": "All 25 Abyssal Lapidary workshop tools with stats, licence unlock paths, prices, and sourced upgrade priorities from the 1.0 tool database.",
       "relatedLinks": [
         {
-          "label": "Abyssal Lapidary Tools Explained — Full Tier List, Stats & Unlock Guide",
+          "label": "Abyssal Lapidary Tools Explained: All 25 Stats & Unlocks",
           "href": "/tools/tools-explained/"
         }
       ]
@@ -202,13 +226,13 @@
   },
   "home": {
     "meta": {
-      "title": "Abyssal Lapidary Wiki: Pyramid Rock, Stones, Tools & Story",
-      "description": "Unofficial Abyssal Lapidary Wiki: Pyramid Rock, special stones, gem effects, all 25 tools, and the 1.0 story walkthrough. Updated for patch 1.0.7."
+      "title": "Abyssal Lapidary Wiki: Stones, Tools, Awareness & Endings",
+      "description": "Unofficial Abyssal Lapidary wiki: special stones, all 25 tools, Awareness mechanics, and both 1.0 endings. Updated for patch 1.0.7."
     },
     "hero": {
       "badge": "1.0 Full Release · updated for 1.0.7",
       "title": "Abyssal Lapidary Wiki",
-      "description": "Unofficial Abyssal Lapidary Wiki for the 1.0 Full Release on Steam. Pyramid Rock and special stones, gem effects, all 25 tools, and the story walkthrough — updated for patch 1.0.7.",
+      "description": "Unofficial Abyssal Lapidary Wiki for the 1.0 Full Release on Steam. Special stones, all 25 tools, Awareness mechanics, and both endings — updated for patch 1.0.7.",
       "ctaPrimary": "Play on Steam",
       "ctaSecondary": "All Endings",
       "videoId": ""
@@ -461,6 +485,64 @@
         {
           "label": "Abyssal Lapidary endings guide",
           "href": "/endings/all-endings/"
+        }
+      ]
+    },
+    "tools": {
+      "title": "Abyssal Lapidary Pages Tagged Tools",
+      "intro": "These wiki pages mention tools. For the full 25-tool table, stats, and licence unlocks, open the tools explained guide.",
+      "links": [
+        {
+          "label": "Abyssal Lapidary tools explained: all 25 stats and unlocks",
+          "href": "/tools/tools-explained/"
+        }
+      ]
+    },
+    "stones": {
+      "title": "Abyssal Lapidary Pages Tagged Stones",
+      "intro": "These wiki pages mention special stones. Open the Pyramid Rock and Crystallising Stone guides for the confirmed 1.0 facts.",
+      "links": [
+        {
+          "label": "Abyssal Lapidary Pyramid Rock: Stone of Erasure",
+          "href": "/stones/pyramid-rock/"
+        },
+        {
+          "label": "Abyssal Lapidary Crystallising Stone",
+          "href": "/stones/crystallising-stone/"
+        }
+      ]
+    },
+    "awareness": {
+      "title": "Abyssal Lapidary Pages Tagged Awareness",
+      "intro": "These wiki pages mention Awareness. The Awareness guide has the 50%, 75%, and 100% thresholds, cat and sleep resets, and Taint Resistance.",
+      "links": [
+        {
+          "label": "Abyssal Lapidary Awareness: what happens after 50%",
+          "href": "/mechanics/awareness/"
+        }
+      ]
+    },
+    "corruption": {
+      "title": "Abyssal Lapidary Pages Tagged Corruption",
+      "intro": "These wiki pages mention Corruption. The Corruption guide covers corrupted ore, Nightmare Tincture, Case Bearer jobs, and removal tools.",
+      "links": [
+        {
+          "label": "Abyssal Lapidary Corruption guide",
+          "href": "/mechanics/corruption/"
+        }
+      ]
+    },
+    "mechanics": {
+      "title": "Abyssal Lapidary Pages Tagged Mechanics",
+      "intro": "These wiki pages mention workshop mechanics. Start with Awareness thresholds, then the Corruption rules.",
+      "links": [
+        {
+          "label": "Abyssal Lapidary Awareness: what happens after 50%",
+          "href": "/mechanics/awareness/"
+        },
+        {
+          "label": "Abyssal Lapidary Corruption guide",
+          "href": "/mechanics/corruption/"
         }
       ]
     }

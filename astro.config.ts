@@ -10,6 +10,8 @@ import { locales, defaultLocale } from './src/i18n/routing';
 import { CONTENT_TYPES } from './src/config/navigation';
 import { fallbackDetailPaths } from './src/lib/fallback-paths';
 import { landingLinkEnabled } from './src/config/project';
+import { isThinTagPage } from './src/lib/thin-tags';
+import { slugifyTag } from './src/lib/slugify-tag';
 
 /**
  * Build a map of page path → lastmod ISO date, read from MDX frontmatter
@@ -63,6 +65,7 @@ function buildLastmodMap(
   categoryCoverage: Map<string, Set<string>>,
 ): Map<string, string> {
   const map = new Map<string, string>();
+  const tagCounts = new Map<string, Map<string, number>>();
   const base = path.resolve('./src/content/wiki');
   if (!fs.existsSync(base)) return map;
 
@@ -86,6 +89,15 @@ function buildLastmodMap(
       // article is excluded from the build while its lastmod still feeds
       // the sitemap (a dead URL advertised as fresh).
       if (/^draft:\s*(?:true|True|TRUE)(?:[ \t]+#.*)?\s*$/m.test(fm)) continue;
+      const relForTags = path.relative(base, p).replace(/\.mdx$/, '');
+      const tagLocale = relForTags.split(path.sep)[0];
+      const localeTagCounts = tagCounts.get(tagLocale) ?? new Map<string, number>();
+      for (const tag of parseFrontmatterTags(fm)) {
+        const slug = slugifyTag(tag);
+        if (!slug) continue;
+        localeTagCounts.set(slug, (localeTagCounts.get(slug) ?? 0) + 1);
+      }
+      tagCounts.set(tagLocale, localeTagCounts);
       const lm = fm.match(/^lastModified:\s*(.+)$/m)?.[1]?.trim();
       const dt = fm.match(/^date:\s*(.+)$/m)?.[1]?.trim();
       const iso = (lm || dt || '').replace(/['"]/g, '');
@@ -168,6 +180,15 @@ function buildLastmodMap(
   // must stay out of the sitemap.
   noindexPaths.add('/about');
 
+  // One-article tag pages duplicate a core article. TagListPage renders
+  // them `noindex, follow`; keep the same URLs out of the sitemap.
+  for (const [loc, counts] of tagCounts) {
+    for (const [slug, count] of counts) {
+      if (!isThinTagPage(count)) continue;
+      noindexPaths.add(loc === defaultLocale ? `/tags/${slug}` : `/${loc}/tags/${slug}`);
+    }
+  }
+
   // Handbook chapters (docs/handbook/<locale>/<slug>.md) → /landing/docs/<slug>
   // (+ /zh/ prefix). Same frontmatter-driven lastmod contract; the `updated`
   // field is optional, so chapters without it simply keep the default.
@@ -206,6 +227,18 @@ const siteOrigin = process.env.SITE_URL || 'https://abyssallapidarywiki.online';
 // lookup tables above (lastmodMap / noindexPaths / coverage keys) are built
 // slash-free — normalize once here instead of at every key construction.
 const normalizePath = (p: string) => (p !== '/' && p.endsWith('/') ? p.slice(0, -1) : p);
+
+/** Parse a single-line `tags: ['a', 'b']` frontmatter list. */
+function parseFrontmatterTags(fm: string): string[] {
+  const line = fm.match(/^tags:\s*\[(.*)\]\s*$/m);
+  if (!line) return [];
+  const tags: string[] = [];
+  for (const match of line[1].matchAll(/'([^']*)'|"([^"]*)"/g)) {
+    const tag = (match[1] ?? match[2] ?? '').trim();
+    if (tag) tags.push(tag);
+  }
+  return tags;
+}
 
 /**
  * Decode a sitemap URL's pathname, defensively. Sitemap URLs come

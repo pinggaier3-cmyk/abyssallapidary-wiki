@@ -131,6 +131,7 @@
      broken, squeezed layout. Applies to ALL prose tables site-wide. */
   .prose table {
     display: block;
+    max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }

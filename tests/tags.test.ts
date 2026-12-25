@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { videoObjectJsonLd, urlListJsonLd, imageObjectJsonLd } from '~/lib/seo';
 import { slugifyTag, tagPath, tagsPath, recentPath } from '~/lib/url';
+import { isThinTagPage, THIN_TAG_ARTICLE_MAX } from '~/lib/thin-tags';
 
 describe('slugifyTag', () => {
   it('lowercases and hyphenates whitespace', () => {
@@ -21,6 +23,30 @@ describe('slugifyTag', () => {
   });
   it('is idempotent', () => {
     expect(slugifyTag(slugifyTag('Ash Warden'))).toBe(slugifyTag('Ash Warden'));
+  });
+});
+
+describe('thin tag pages', () => {
+  it('treats 0- and 1-article tags as thin, and 2+ as indexable', () => {
+    expect(THIN_TAG_ARTICLE_MAX).toBe(1);
+    expect(isThinTagPage(0)).toBe(true);
+    expect(isThinTagPage(1)).toBe(true);
+    expect(isThinTagPage(2)).toBe(false);
+  });
+
+  it('TagListPage emits noindex, follow for thin tags', () => {
+    const page = readFileSync(new URL('../src/components/article/TagListPage.astro', import.meta.url), 'utf8');
+    expect(page).toContain('isThinTagPage(entries.length)');
+    expect(page).toContain('noindex={thinTag}');
+    expect(page).toContain('noindexFollow={thinTag}');
+  });
+
+  it('astro.config.ts excludes thin tag URLs from the sitemap', () => {
+    const config = readFileSync(new URL('../astro.config.ts', import.meta.url), 'utf8');
+    expect(config).toContain("from './src/lib/thin-tags'");
+    expect(config).toContain("from './src/lib/slugify-tag'");
+    expect(config).toContain('isThinTagPage(count)');
+    expect(config).toContain('/tags/${slug}');
   });
 });
 
