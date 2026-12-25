@@ -72,7 +72,7 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: 'Abyssal Lapidary Wiki',
   shortName: 'AL Wiki',
-  description: 'Unofficial Abyssal Lapidary Wiki: Pyramid Rock, special stones, gem effects, all 25 tools, and the 1.0 story walkthrough. Updated for patch 1.0.7.',
+  description: 'Unofficial Abyssal Lapidary wiki: special stones, all 25 tools, Awareness mechanics, and both 1.0 endings. Updated for patch 1.0.7.',
   domain: 'abyssallapidarywiki.online',
   tagline: '1.0 Full Release guides for Vermilion House',
   legalNotice: 'Unofficial fan wiki for Abyssal Lapidary by Light Worm / XD. Not affiliated with or endorsed by the developer or publisher.',

@@ -1,10 +1,10 @@
 ---
-title: 'Abyssal Lapidary Tools Explained — Full Tier List, Stats & Unlock Guide'
-description: 'Abyssal Lapidary tool progression: all 25 workshop tools with hardness and toughness stats, licence unlock paths, prices, and sourced upgrade priorities.'
+title: 'Abyssal Lapidary Tools Explained: All 25 Stats & Unlocks'
+description: 'Abyssal Lapidary tools explained: all 25 workshop tools with hardness and toughness stats, licence unlock paths, prices, and sourced upgrade priorities.'
 category: 'tools'
 image: '../../../../assets/covers/en-tools-tools-explained.png'
 date: 2026-12-19
-lastModified: 2026-12-23
+lastModified: 2026-12-25
 gameVersion: '1.0.7'
 tags: ['tools', 'upgrades', 'workshop', 'licences']
 summary: 'Abyssal Lapidary 1.0 has 25 tools in the community tool database, from the starting Point Chisel to the Ruby Brass Piercer. A tool works a mineral easily when both Hardness and Toughness ratings are at least the mineral ratings. The Head Loupe is an inspection mode, not a shop tool. No 1.0 source gives a ranked optimal upgrade order.'
@@ -17,6 +17,8 @@ faq:
     answer: 'No. The Head Loupe is an inspection mode, a control binding, not a shop tool. The Red of Desire achievement needs it.'
   - question: 'When can I buy the Brass Piercer?'
     answer: 'Brass Piercer costs 15,600 coins at the Ruby Licence. It injects or extracts Corruption. Pair it with Corruption Inoculation Needles if you are seeding Corruption on purpose.'
+  - question: 'When do I get the Survey Torch?'
+    answer: 'Survey Torch costs 180 coins and is given by Oliver, the Relic Buyer. It sees minerals inside ore, range 4 cm. Inspection before raw power is the sourced priority: Head Loupe, then Survey Torch, then Relic Compass when you hunt relics.'
 ---
 
 import Callout from '~/components/mdx/Callout.astro';
@@ -25,13 +27,28 @@ This Abyssal Lapidary tools list covers all **25** tools in the community tool d
 
 No public 1.0 source gives a ranked S/A/B tool tier list or an optimal upgrade order. The comparison below is a licence-and-role overview: unlock method, stats or role, and the sourced upgrade priority already used on the [beginner guide](/guides/beginner-guide/).
 
+## What should you know before buying workshop tools?
+
+| Fact | 1.0 note |
+| --- | --- |
+| Tool count | 25 in the community tool database |
+| Easy work rule | Both Hardness and Toughness ratings at least the mineral ratings |
+| One level lower | Very inefficient |
+| Two or more levels lower | Does nothing |
+| Head Loupe | Inspection mode (`F`), not a shop tool |
+| Ranked upgrade order | Not given by any public 1.0 source |
+| Sourced priority | Inspection before raw power |
+| Starting kit | Point Chisel, Gouge, Brush, Long-Nose Pliers |
+
+Set the rating (`Q`/`E`) to the **host rock**, so the gem shows the red **INVALID** and the tool cannot damage it. Overpowered tools chip gems. After any upgrade, test on junk rock.
+
 ## How do tool ratings work?
 
 A tool works a mineral easily when **both** its Hardness Rating and Toughness Rating are at least the mineral's. One level lower is very inefficient. Two or more levels lower does nothing.
 
 The **Head Loupe** is an inspection mode (a control binding), not a shop tool. The Red of Desire achievement needs it. Use `F` for the Head Loupe, as covered in the [beginner guide](/guides/beginner-guide/).
 
-Set the rating (`Q`/`E`) to the **host rock**, so the gem shows the red **INVALID** and the tool cannot damage it. Overpowered tools chip gems. After any upgrade, test on junk rock.
+Set the rating (`Q`/`E`) to the **host rock**, so the gem shows the red **INVALID** and the tool cannot damage it. Overpowered tools chip gems. After any upgrade, test on junk rock: check the new max rating, confirm the lowest setting is still gentle, and watch the work preview on host rock versus crystal.
 
 ## Which tools unlock at each licence, and what are their stats?
 
@@ -65,7 +82,21 @@ Set the rating (`Q`/`E`) to the **host rock**, so the gem shows the red **INVALI
 
 Shop timing follows licence gates on the [walkthrough](/guides/walkthrough/). Gem effects that change Ore Tool Use Speed, such as Cobalt Spinel ×1.12, are on the [gem effects list](/gems/gem-effects/).
 
-1.0 added polishing, heat treatment, and corruption processing. Fuel Blowtorch is the heat-treatment tool. Polishing Stone removes surface damage only. Purification Spike, Corruption Gauge, and Brass Piercer sit on the [Corruption guide](/mechanics/corruption/).
+## Which tools belong to each licence stage?
+
+| Stage | Tools | Why this stage matters |
+| --- | --- | --- |
+| Starting kit | Point Chisel, Gouge, Brush, Long-Nose Pliers | Finish the Copper starter rock before buying ore |
+| Copper shop | Hammer, Shovel, Hand Drill, Nodule Sounding Hammer, Fretsaw, Survey Torch | Large clears, precise H2/T2 work, first inspection upgrade |
+| Silver | Atomiser, Relic Compass | Acid etching or suppressant; relic hunting |
+| Gold | Corruption Gauge, Dynamite | Measure Corruption; single-use breaking |
+| Quartz | Precision Chisel, Safety Dynamite | H3/T3; not a day-one buy |
+| Emerald | Fuel Blowtorch, Polishing Stone, Purification Spike, Fragment Recycler, Transilluminator, Quickening Detector | 1.0 polishing, heat treatment, Corruption removal, interior scans |
+| Sapphire | Syringe | Repair grease canisters, 6 grades, 10,400 coins |
+| Ruby | Brass Piercer | Injects or extracts Corruption, 15,600 coins |
+| NPC gifts | Camera | Given by the Anomaly Researcher |
+
+1.0 added polishing, heat treatment, and corruption processing. Fuel Blowtorch is the heat-treatment tool. Polishing Stone removes surface damage only. Purification Spike, Corruption Gauge, and Brass Piercer sit on the [Corruption guide](/mechanics/corruption/). Licence gates follow the [walkthrough](/guides/walkthrough/).
 
 ## Which tools matter for Corruption and Awareness?
 
@@ -77,7 +108,7 @@ Shop timing follows licence gates on the [walkthrough](/guides/walkthrough/). Ge
 | Dynamite / Safety Dynamite | Set-to effects ignore Awareness Taint Resistance |
 | Atomiser | Acid etching or suppressant canisters |
 
-Awareness thresholds are on the [Awareness guide](/mechanics/awareness/). Nightmare Tincture is a tea, not one of these 25 tools.
+Awareness thresholds are on the [Awareness guide](/mechanics/awareness/). Nightmare Tincture is a tea, not one of these 25 tools. Stay below 50% Awareness when you can; above that, Break Efficiency drops.
 
 ## How should you upgrade tools in 1.0?
 
@@ -93,4 +124,4 @@ One 1.0 tips source advises storing Domefall Metal (H7/T7) early instead of spen
 
 A conflicting competitor claim lists "Precision chisel and gouge" for days 1–3. Precision Chisel is Quartz, 3,200 coins. That early line probably means the Point Chisel.
 
-Licence gates for shop tiers follow the [walkthrough](/guides/walkthrough/). Pyramid Rock tool matching is covered with the other special stones on the [Pyramid Rock page](/stones/pyramid-rock/).
+Licence gates for shop tiers follow the [walkthrough](/guides/walkthrough/). Pyramid Rock tool matching is covered with the other special stones on the [Pyramid Rock page](/stones/pyramid-rock/). The full category list is on [Abyssal Lapidary Tools](/tools/).
